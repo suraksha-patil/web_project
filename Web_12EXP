@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Crochet Design – Handcrafted with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --blush: #f2d4c2;
+    --terracotta: #c1694f;
+    --rust: #9b4521;
+    --sage: #8aab8a;
+    --deep: #3b2a1a;
+    --white: #fffdf9;
+    --card-bg: #fff8f2;
+    --error: #d94f4f;
+    --success: #4f9d69;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 2px solid var(--blush);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 68px;
+    box-shadow: 0 2px 18px rgba(155,69,33,.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: .02em;
+  }
+  .nav-logo span { color: var(--sage); font-style: italic; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+  nav ul a {
+    text-decoration: none;
+    font-size: .86rem; font-weight: 700; letter-spacing: .07em;
+    color: var(--deep); text-transform: uppercase;
+    position: relative; padding-bottom: 2px;
+    transition: color .25s;
+  }
+  nav ul a::after {
+    content:''; position: absolute; bottom:0; left:0;
+    width:0; height:2px; background:var(--terracotta);
+    transition: width .3s;
+  }
+  nav ul a:hover { color: var(--terracotta); }
+  nav ul a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--terracotta); color: #fff !important;
+    padding: .42rem 1.1rem; border-radius: 50px;
+    font-size: .82rem !important; transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--rust) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 92vh;
+    display: flex; align-items: center;
+    background: linear-gradient(135deg, #fdf6ee 55%, #f2d4c2 100%);
+    padding: 6rem 8vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-text { max-width: 560px; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--sage); color: #fff;
+    font-size: .75rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; border-radius: 50px;
+    padding: .3rem .9rem; margin-bottom: 1.4rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.12; color: var(--deep);
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-text h1 em { color: var(--terracotta); font-style: italic; }
+  .hero-text p {
+    margin-top: 1.3rem; font-size: 1.05rem; color: #7a5c45;
+    line-height: 1.75; max-width: 440px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-btns { margin-top: 2.2rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .btn {
+    display: inline-block; padding: .85rem 2rem;
+    border-radius: 50px; font-weight: 700; font-size: .92rem;
+    cursor: pointer; text-decoration: none; border: 2px solid transparent;
+    transition: all .25s;
+  }
+  .btn-primary { background: var(--terracotta); color: #fff; }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(155,69,33,.3); }
+  .btn-outline { border-color: var(--terracotta); color: var(--terracotta); background: transparent; }
+  .btn-outline:hover { background: var(--terracotta); color: #fff; transform: translateY(-2px); }
+
+  .hero-deco {
+    position: absolute; right: 6vw; top: 50%;
+    transform: translateY(-50%);
+    width: 380px; height: 380px;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .hero-deco .circle { position: absolute; border-radius: 50%; border: 3px solid var(--blush); }
+  .c1 { width:380px;height:380px;top:0;left:0;border-color:var(--blush); }
+  .c2 { width:280px;height:280px;top:50px;left:50px;border-color:var(--terracotta);opacity:.3; }
+  .c3 { width:180px;height:180px;top:100px;left:100px;background:var(--blush);opacity:.5; }
+  .yarn-emoji { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:5rem; }
+
+  /* ── STATS ── */
+  .stats-band {
+    background: var(--terracotta); color: #fff;
+    display: flex; justify-content: space-around; flex-wrap: wrap;
+    padding: 1.8rem 6vw;
+  }
+  .stat { text-align: center; padding: .6rem 1rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; }
+  .stat-label { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 5rem 8vw; }
+  .section-head { text-align: center; margin-bottom: 3rem; }
+  .section-head .tag {
+    display: inline-block; background: var(--blush); color: var(--rust);
+    font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; border-radius: 50px;
+    padding: .3rem .9rem; margin-bottom: .8rem;
+  }
+  .section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--deep); }
+  .section-head p { color: #7a5c45; margin-top: .6rem; font-size: 1rem; line-height: 1.7; }
+
+  /* ── FORM COMMON ── */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.1rem; position: relative; }
+  .form-group label {
+    display: block; font-size: .78rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: .4rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: .78rem 1rem;
+    border: 1.5px solid var(--blush); border-radius: 10px;
+    background: var(--white); font-family: 'Lato', sans-serif;
+    font-size: .92rem; color: var(--deep);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 3px rgba(193,105,79,.12);
+  }
+  .form-group input.error { border-color: var(--error); }
+  .field-error { font-size: .74rem; color: var(--error); margin-top: .3rem; display: none; }
+  .field-error.show { display: block; }
+
+  /* ── REGISTER ── */
+  #register { background: var(--white); }
+  .register-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
+
+  .register-info h3 { font-family: 'Playfair Display', serif; font-size: 1.7rem; line-height: 1.3; margin-top: 1rem; }
+  .register-info h3 em { color: var(--terracotta); }
+  .register-info > p { color: #7a5c45; margin-top: 1rem; line-height: 1.75; }
+  .register-perks { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .perk { display: flex; gap: .9rem; align-items: flex-start; }
+  .perk-icon {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--blush); display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; flex-shrink: 0;
+  }
+  .perk-text h4 { font-size: .92rem; font-weight: 700; }
+  .perk-text p { font-size: .82rem; color: #9a7060; margin-top: .15rem; }
+
+  .register-form-box {
+    background: var(--card-bg); border-radius: 22px;
+    border: 1.5px solid var(--blush); padding: 2.2rem;
+    box-shadow: 0 8px 32px rgba(193,105,79,.08);
+  }
+  .register-form-box h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 1.5rem; }
+
+  .gender-group { display: flex; gap: .7rem; }
+  .gender-opt {
+    flex: 1; padding: .6rem .4rem; border-radius: 10px;
+    border: 1.5px solid var(--blush); text-align: center;
+    cursor: pointer; font-size: .82rem; font-weight: 700;
+    color: var(--deep); transition: all .2s;
+  }
+  .gender-opt.active, .gender-opt:hover { border-color: var(--terracotta); background: #fff0ea; color: var(--terracotta); }
+
+  .terms-row { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: 1.2rem; }
+  .terms-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--terracotta); flex-shrink: 0; }
+  .terms-row label { font-size: .83rem; color: #7a5c45; line-height: 1.5; cursor: pointer; }
+  .terms-row label a { color: var(--terracotta); text-decoration: none; }
+
+  .btn-register {
+    width: 100%; padding: 1rem;
+    background: var(--terracotta); color: #fff;
+    border: none; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background .25s, transform .2s;
+    font-family: 'Lato', sans-serif; letter-spacing: .05em;
+  }
+  .btn-register:hover { background: var(--rust); transform: translateY(-2px); }
+
+  /* Profile card */
+  .profile-card {
+    display: none;
+    background: var(--card-bg); border-radius: 22px;
+    border: 2px solid var(--sage); padding: 2.4rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(138,171,138,.18);
+    animation: slideIn .4s ease;
+  }
+  .profile-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--terracotta));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; margin: 0 auto 1rem;
+    color: #fff; font-family: 'Playfair Display', serif; font-weight: 700;
+  }
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--deep); }
+  .profile-sub { color: var(--sage); font-size: .85rem; margin-top: .25rem; }
+  .profile-details { margin-top: 1.4rem; text-align: left; }
+  .profile-row {
+    display: flex; justify-content: space-between; gap: 1rem;
+    font-size: .88rem; padding: .6rem 0;
+    border-bottom: 1px dashed var(--blush);
+  }
+  .profile-row:last-child { border: none; }
+  .profile-row .p-label { color: var(--rust); font-weight: 700; text-transform: uppercase; font-size: .74rem; letter-spacing: .06em; flex-shrink: 0; }
+  .profile-row .p-val { color: var(--deep); text-align: right; }
+  .profile-actions { margin-top: 1.6rem; display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .btn-edit {
+    background: var(--sage); color: #fff; border: none; border-radius: 50px;
+    padding: .65rem 1.5rem; font-weight: 700; cursor: pointer;
+    font-family: 'Lato', sans-serif; font-size: .88rem; transition: background .2s;
+  }
+  .btn-edit:hover { background: #6a8f6a; }
+
+  /* ── SHOP ── */
+  #shop { background: var(--cream); }
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+  .item-card {
+    background: var(--card-bg); border-radius: 18px;
+    overflow: hidden; border: 1.5px solid var(--blush);
+    transition: transform .3s, box-shadow .3s; cursor: pointer;
+  }
+  .item-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(193,105,79,.18); }
+  .item-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, var(--blush) 0%, #f7e4d7 100%);
+    position: relative;
+  }
+  .badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--sage); color: #fff;
+    font-size: .68rem; font-weight: 700; border-radius: 50px;
+    padding: .2rem .6rem; letter-spacing: .06em;
+  }
+  .item-body { padding: 1.1rem 1.3rem 1.4rem; }
+  .item-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .item-body p { font-size: .85rem; color: #9a7060; margin-top: .3rem; line-height: 1.5; }
+  .item-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+  .price { font-size: 1.2rem; font-weight: 700; color: var(--terracotta); font-family: 'Playfair Display', serif; }
+  .add-btn {
+    background: var(--terracotta); color: #fff;
+    border: none; border-radius: 50px;
+    padding: .45rem 1.1rem; font-size: .82rem; font-weight: 700;
+    cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .add-btn:hover { background: var(--rust); transform: scale(1.05); }
+
+  .cart-toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--deep); color: #fff;
+    padding: .8rem 1.5rem; border-radius: 50px;
+    font-size: .88rem; font-weight: 700;
+    opacity: 0; transform: translateY(20px);
+    transition: all .4s; pointer-events: none; z-index: 999;
+  }
+  .cart-toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── PAYMENT ── */
+  #payment { background: var(--white); }
+  .payment-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .order-summary { background: var(--card-bg); border-radius: 20px; border: 1.5px solid var(--blush); padding: 2rem; }
+  .order-summary h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.2rem; }
+  .order-line {
+    display: flex; justify-content: space-between;
+    font-size: .9rem; padding: .5rem 0;
+    border-bottom: 1px dashed var(--blush); color: var(--deep);
+  }
+  .order-line:last-of-type { border: none; font-weight: 700; font-size: 1rem; color: var(--terracotta); }
+  .empty-cart { text-align: center; padding: 1.5rem 0; color: #b08070; font-style: italic; }
+
+  .payment-form { background: var(--card-bg); border-radius: 20px; border: 1.5px solid var(--blush); padding: 2rem; }
+  .payment-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1.4rem; }
+  .pay-methods { display: flex; gap: .8rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .pay-method {
+    flex: 1; min-width: 80px; padding: .6rem; border-radius: 10px;
+    border: 2px solid var(--blush); text-align: center;
+    cursor: pointer; transition: all .2s; font-size: .82rem; font-weight: 700; color: var(--deep);
+  }
+  .pay-method.active, .pay-method:hover { border-color: var(--terracotta); background: #fff0ea; color: var(--terracotta); }
+  .pay-method .icon { font-size: 1.4rem; display: block; }
+  .btn-pay {
+    width: 100%; padding: 1rem;
+    background: var(--terracotta); color: #fff;
+    border: none; border-radius: 50px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background .25s, transform .2s;
+    font-family: 'Lato', sans-serif; letter-spacing: .05em;
+  }
+  .btn-pay:hover { background: var(--rust); transform: translateY(-2px); }
+  .success-msg { display: none; text-align: center; padding: 2rem; }
+  .success-msg .big { font-size: 3.5rem; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sage); margin-top: .5rem; }
+  .success-msg p { color: #7a5c45; margin-top: .5rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .about-blob {
+    width: 320px; height: 320px; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    background: linear-gradient(135deg, var(--blush), #f7e4d7);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; animation: blobPulse 5s ease-in-out infinite;
+  }
+  @keyframes blobPulse {
+    0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+    50% { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+  }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; line-height: 1.2; }
+  .about-text h2 em { color: var(--terracotta); }
+  .about-text p { color: #7a5c45; line-height: 1.8; margin-top: 1rem; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .value-card { background: var(--white); border-radius: 14px; padding: 1.1rem 1.2rem; border-left: 4px solid var(--terracotta); }
+  .value-card .v-icon { font-size: 1.4rem; }
+  .value-card h4 { font-size: .9rem; font-weight: 700; margin-top: .3rem; }
+  .value-card p { font-size: .8rem; color: #9a7060; margin-top: .2rem; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.8rem; }
+  .testi-card { background: var(--card-bg); border-radius: 18px; border: 1.5px solid var(--blush); padding: 1.5rem; position: relative; }
+  .testi-card::before { content:'"'; font-family:'Playfair Display',serif; font-size: 5rem; color: var(--blush); position: absolute; top: -10px; left: 16px; line-height: 1; }
+  .testi-text { font-size: .92rem; line-height: 1.7; color: var(--deep); margin-top: 1rem; }
+  .testi-author { margin-top: 1rem; display: flex; align-items: center; gap: .7rem; }
+  .avatar { width:38px;height:38px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:1.2rem; }
+  .author-name { font-weight: 700; font-size: .88rem; }
+  .stars { color: var(--terracotta); font-size: .8rem; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter { background: var(--terracotta); text-align: center; padding: 3.5rem 6vw; color: #fff; }
+  .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2rem; }
+  .newsletter p { opacity: .88; margin-top: .5rem; }
+  .nl-form { display: flex; gap: .8rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .nl-form input { padding: .85rem 1.5rem; border-radius: 50px; border: none; font-size: .95rem; width: 300px; outline: none; font-family: 'Lato', sans-serif; }
+  .nl-form button { background: var(--deep); color: #fff; border: none; border-radius: 50px; padding: .85rem 2rem; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; font-size: .95rem; transition: background .2s, transform .2s; }
+  .nl-form button:hover { background: #5a3a20; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--deep); color: #c9a98a; padding: 3rem 8vw 1.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+  .footer-brand p { font-size: .85rem; margin-top: .7rem; line-height: 1.7; opacity: .75; }
+  .footer-col h4 { color: var(--blush); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .5rem; }
+  .footer-col ul a { color: #c9a98a; text-decoration: none; font-size: .85rem; opacity: .75; transition: opacity .2s; }
+  .footer-col ul a:hover { opacity: 1; }
+  .footer-bottom { border-top: 1px solid #5a3a20; margin-top: 2rem; padding-top: 1.2rem; text-align: center; font-size: .8rem; opacity: .55; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .hero-deco { display: none; }
+    .payment-wrap, .about-grid, .footer-grid, .register-wrap { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media(max-width: 600px) {
+    nav ul { display: none; }
+    section { padding: 3.5rem 5vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">🧶 Crochet <span>Design</span></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#register">My Account</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#payment">Order</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#register" class="nav-cta">Register / Login</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-text">
+    <span class="hero-tag">✨ Handmade with Love</span>
+    <h1>Beautiful <em>Crochet</em><br/>for Every Home</h1>
+    <p>Discover cozy, handcrafted crochet pieces — from snuggly blankets to adorable amigurumi. Each item is lovingly made, one stitch at a time.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn btn-primary">Shop Now</a>
+      <a href="#register" class="btn btn-outline">Create Account</a>
+    </div>
+  </div>
+  <div class="hero-deco">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="yarn-emoji">🧶</div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-band">
+  <div class="stat"><div class="stat-num">1,200+</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat"><div class="stat-num">350+</div><div class="stat-label">Items Sold</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Handmade</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+</div>
+
+<!-- ── MY ACCOUNT / REGISTER ── -->
+<section id="register">
+  <div class="section-head">
+    <span class="tag">👤 My Account</span>
+    <h2>Create Your Account</h2>
+    <p>Join Crochet Design for exclusive member perks, order tracking &amp; early access to new collections.</p>
+  </div>
+
+  <div class="register-wrap">
+
+    <!-- Left: Why Join -->
+    <div class="register-info">
+      <h3>Why Join <em>Crochet Design</em>?</h3>
+      <p>Become a member and enjoy a personalised shopping experience crafted just for you.</p>
+      <div class="register-perks">
+        <div class="perk">
+          <div class="perk-icon">🎁</div>
+          <div class="perk-text">
+            <h4>Exclusive Discounts</h4>
+            <p>Members get 10% off on every order and early sale access.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📦</div>
+          <div class="perk-text">
+            <h4>Order Tracking</h4>
+            <p>Track your handcrafted orders in real time — from workshop to your doorstep.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🎨</div>
+          <div class="perk-text">
+            <h4>Custom Requests</h4>
+            <p>Logged-in members can request custom colours and bespoke designs.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">❤️</div>
+          <div class="perk-text">
+            <h4>Wishlist & Favourites</h4>
+            <p>Save items and get notified when they restock or go on sale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form / Profile -->
+    <div>
+
+      <!-- Registration Form -->
+      <div class="register-form-box" id="regFormBox">
+        <h3>📝 Enter Your Details</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="reg-fname" placeholder="e.g. Priya"/>
+            <div class="field-error" id="err-fname">Please enter your first name.</div>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="reg-lname" placeholder="e.g. Sharma"/>
+            <div class="field-error" id="err-lname">Please enter your last name.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="reg-email" placeholder="priya@email.com"/>
+          <div class="field-error" id="err-email">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="reg-phone" placeholder="+91 98765 43210" maxlength="15"/>
+          <div class="field-error" id="err-phone">Please enter a valid 10-digit phone number.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="reg-dob"/>
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="gender-group">
+              <div class="gender-opt active" onclick="setGender(this,'Female')">👩 Female</div>
+              <div class="gender-opt" onclick="setGender(this,'Male')">👨 Male</div>
+              <div class="gender-opt" onclick="setGender(this,'Other')">🌈 Other</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="reg-address" placeholder="Flat / House No., Street, Locality, City, State, PIN"></textarea>
+          <div class="field-error" id="err-address">Please enter your delivery address.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="reg-city" placeholder="e.g. Pune"/>
+            <div class="field-error" id="err-city">Please enter your city.</div>
+          </div>
+          <div class="form-group">
+            <label>PIN Code *</label>
+            <input type="text" id="reg-pin" placeholder="e.g. 411018" maxlength="6"/>
+            <div class="field-error" id="err-pin">Please enter a valid 6-digit PIN code.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>State</label>
+          <select id="reg-state">
+            <option value="">-- Select State --</option>
+            <option>Maharashtra</option><option>Delhi</option><option>Karnataka</option>
+            <option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option>
+            <option>Rajasthan</option><option>West Bengal</option><option>Uttar Pradesh</option>
+            <option>Madhya Pradesh</option><option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Favourite Crochet Category</label>
+          <select id="reg-category">
+            <option value="">-- Select your preference --</option>
+            <option>Home Décor</option>
+            <option>Baby Items</option>
+            <option>Wearables &amp; Accessories</option>
+            <option>Amigurumi / Toys</option>
+            <option>Gifting</option>
+            <option>All of the above!</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" id="reg-pass" placeholder="Min. 8 characters"/>
+            <div class="field-error" id="err-pass">Password must be at least 8 characters.</div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password *</label>
+            <input type="password" id="reg-pass2" placeholder="Re-enter password"/>
+            <div class="field-error" id="err-pass2">Passwords do not match.</div>
+          </div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="reg-terms"/>
+          <label for="reg-terms">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a> of Crochet Design.</label>
+        </div>
+        <div class="field-error" id="err-terms" style="margin-bottom:.9rem;">Please accept the terms to continue.</div>
+
+        <button class="btn-register" onclick="submitRegister()">🌸 Create My Account</button>
+      </div>
+
+      <!-- Profile Card (shown after successful registration) -->
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar" id="profileAvatar">🧶</div>
+        <div class="profile-name" id="profileName">Welcome!</div>
+        <div class="profile-sub" id="profileEmail"></div>
+        <div class="profile-details" id="profileDetails"></div>
+        <div class="profile-actions">
+          <button class="btn-edit" onclick="editProfile()">✏️ Edit Details</button>
+          <a href="#shop" class="btn btn-primary" style="font-size:.88rem;padding:.65rem 1.5rem;">🛍️ Start Shopping</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SHOP ── -->
+<section id="shop">
+  <div class="section-head">
+    <span class="tag">🛍️ Our Collection</span>
+    <h2>Handcrafted Items &amp; Prices</h2>
+    <p>Every piece is made to order with premium yarn. Add your favourites to cart!</p>
+  </div>
+  <div class="items-grid" id="itemsGrid"></div>
+</section>
+
+<!-- ── ORDER & PAYMENT ── -->
+<section id="payment">
+  <div class="section-head">
+    <span class="tag">🛒 Order &amp; Pay</span>
+    <h2>Complete Your Order</h2>
+    <p>Secure checkout — we accept all major payment methods.</p>
+  </div>
+  <div class="payment-wrap">
+
+    <div class="order-summary">
+      <h3>🧺 Order Summary</h3>
+      <div id="summaryLines">
+        <div class="empty-cart">Your cart is empty — add items from the shop above!</div>
+      </div>
+    </div>
+
+    <div class="payment-form" id="payForm">
+      <h3>💳 Payment Details</h3>
+      <div class="pay-methods">
+        <div class="pay-method active" onclick="selectPay(this)"><span class="icon">💳</span>Card</div>
+        <div class="pay-method" onclick="selectPay(this)"><span class="icon">📱</span>UPI</div>
+        <div class="pay-method" onclick="selectPay(this)"><span class="icon">🏦</span>Net Banking</div>
+        <div class="pay-method" onclick="selectPay(this)"><span class="icon">💵</span>COD</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="pay-fname" placeholder="Priya"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="pay-lname" placeholder="Sharma"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="pay-email" placeholder="priya@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="pay-phone" placeholder="+91 98765 43210"/>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="pay-addr" placeholder="Street, City, PIN"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="•••• •••• •••• ••••" maxlength="19"/>
+        </div>
+        <div class="form-group">
+          <label>Expiry / CVV</label>
+          <input type="text" placeholder="MM/YY  •  CVV"/>
+        </div>
+      </div>
+      <button class="btn-pay" onclick="placeOrder()">🛍️ Place Order</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="big">🎉</div>
+      <h3>Order Placed Successfully!</h3>
+      <p>Thank you for your purchase.<br/>Your handcrafted items will be delivered in 5–7 days.</p>
+      <br/>
+      <button class="btn btn-primary" onclick="resetOrder()">Shop More</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-head">
+    <span class="tag">💬 Reviews</span>
+    <h2>What Our Customers Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-text">The baby blanket I ordered is absolutely gorgeous! So soft and the colours are even more vibrant in person. Will definitely order again.</div>
+      <div class="testi-author"><div class="avatar">👩</div><div><div class="author-name">Anjali M.</div><div class="stars">★★★★★</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">My daughter loves the amigurumi bunny! The craftsmanship is outstanding and the packaging was so cute. Arrived well within time.</div>
+      <div class="testi-author"><div class="avatar">👨</div><div><div class="author-name">Rohan K.</div><div class="stars">★★★★★</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-text">Ordered a custom tote bag and it exceeded my expectations. Crochet Design's attention to detail is unmatched. 10/10 recommend!</div>
+      <div class="testi-author"><div class="avatar">👩</div><div><div class="author-name">Sneha P.</div><div class="stars">★★★★★</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual"><div class="about-blob">🧶</div></div>
+    <div class="about-text">
+      <h2>Crafted with <em>Passion</em>,<br/>Delivered with Care</h2>
+      <p>Crochet Design was born in a cozy Pune apartment with two knitting needles and a deep love for handmade things. We believe every home deserves a touch of warmth — and every product we make carries that spirit.</p>
+      <p style="margin-top:.7rem;">We source only the finest yarns — soft, durable, and colorfast — so your crochet pieces stay beautiful for years.</p>
+      <div class="values">
+        <div class="value-card"><div class="v-icon">🌿</div><h4>Eco Friendly</h4><p>Natural &amp; recycled yarns</p></div>
+        <div class="value-card"><div class="v-icon">🤍</div><h4>100% Handmade</h4><p>No machines, just love</p></div>
+        <div class="value-card"><div class="v-icon">🎨</div><h4>Custom Orders</h4><p>Pick your own colours</p></div>
+        <div class="value-card"><div class="v-icon">🚚</div><h4>Fast Delivery</h4><p>Pan-India shipping</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<div class="newsletter">
+  <h2>Get 10% Off Your First Order 🎁</h2>
+  <p>Subscribe to our newsletter for crochet tips, new arrivals &amp; exclusive deals.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="Enter your email address"/>
+    <button onclick="nlSubscribe(this)">Subscribe</button>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="color:var(--blush);">🧶 Crochet <span style="color:var(--sage);font-style:italic">Design</span></div>
+      <p>Handcrafted crochet made with love in Pune, Maharashtra. Every stitch tells a story.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">Blankets</a></li>
+        <li><a href="#shop">Amigurumi</a></li>
+        <li><a href="#shop">Accessories</a></li>
+        <li><a href="#shop">Home Decor</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📧 crochetdesign@email.com</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">📍 Pune, Maharashtra</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Crochet Design. All rights reserved. Made with 🧶 &amp; love.</div>
+</footer>
+
+<div class="cart-toast" id="toast">✅ Added to cart!</div>
+
+<script>
+  // ── Products ──
+  const products = [
+    { id:1, emoji:'🧸', name:'Amigurumi Bunny',       desc:'Super soft plush bunny, perfect baby gift.',          price:549,  badge:'Bestseller' },
+    { id:2, emoji:'🧣', name:'Chunky Blanket',         desc:'Thick merino-style throw for cozy evenings.',         price:1299, badge:'New' },
+    { id:3, emoji:'👒', name:'Crochet Sun Hat',         desc:'Boho summer hat, adjustable sizing.',                 price:649,  badge:'' },
+    { id:4, emoji:'👜', name:'Market Tote Bag',         desc:'Sturdy cotton tote with beautiful pattern.',          price:799,  badge:'Popular' },
+    { id:5, emoji:'🌸', name:'Flower Coasters (Set of 4)', desc:'Colourful table coasters, great gifting option.', price:349,  badge:'' },
+    { id:6, emoji:'🐻', name:'Amigurumi Bear',          desc:'Adorable teddy, multiple colour options.',            price:599,  badge:'Custom' },
+    { id:7, emoji:'🎀', name:'Hair Scrunchies (3pcs)',  desc:'Trendy crochet scrunchies in pastel shades.',         price:249,  badge:'' },
+    { id:8, emoji:'🕯️', name:'Jar Cozy Cover',         desc:'Dressed-up candle/jar holders for home decor.',       price:429,  badge:'Unique' },
+  ];
+
+  const cart = {};
+  let selectedGender = 'Female';
+
+  // ── Render Shop ──
+  function renderShop() {
+    document.getElementById('itemsGrid').innerHTML = products.map(p => `
+      <div class="item-card">
+        <div class="item-img">
+          ${p.emoji}
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+        </div>
+        <div class="item-body">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="item-footer">
+            <span class="price">₹${p.price}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    cart[id] = (cart[id] || 0) + 1;
+    renderSummary();
+    showToast();
+  }
+
+  function renderSummary() {
+    const container = document.getElementById('summaryLines');
+    const keys = Object.keys(cart);
+    if (!keys.length) {
+      container.innerHTML = '<div class="empty-cart">Your cart is empty — add items from the shop above!</div>';
+      return;
+    }
+    let total = 0;
+    let html = keys.map(id => {
+      const p = products.find(x => x.id == id);
+      const sub = p.price * cart[id];
+      total += sub;
+      return `<div class="order-line"><span>${p.emoji} ${p.name} ×${cart[id]}</span><span>₹${sub}</span></div>`;
+    }).join('');
+    html += `<div class="order-line"><span>Shipping</span><span>FREE</span></div>`;
+    html += `<div class="order-line"><span>Total</span><span>₹${total}</span></div>`;
+    container.innerHTML = html;
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // ── Payment ──
+  function selectPay(el) {
+    document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function placeOrder() {
+    if (!Object.keys(cart).length) { alert('Please add items to your cart first!'); return; }
+    document.getElementById('payForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function resetOrder() {
+    Object.keys(cart).forEach(k => delete cart[k]);
+    renderSummary();
+    document.getElementById('payForm').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+  }
+
+  // ── Registration ──
+  function setGender(el, val) {
+    document.querySelectorAll('.gender-opt').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    selectedGender = val;
+  }
+
+  function showError(id, show) {
+    const errEl = document.getElementById('err-' + id);
+    const inpEl = document.getElementById('reg-' + id);
+    if (errEl) errEl.classList.toggle('show', show);
+    if (inpEl) inpEl.classList.toggle('error', show);
+  }
+
+  function clearErrors() {
+    ['fname','lname','email','phone','address','city','pin','pass','pass2','terms'].forEach(id => showError(id, false));
+  }
+
+  function val(id) {
+    const el = document.getElementById('reg-' + id);
+    return el ? el.value.trim() : '';
+  }
+
+  function submitRegister() {
+    clearErrors();
+    let ok = true;
+
+    if (!val('fname'))                              { showError('fname', true);   ok = false; }
+    if (!val('lname'))                              { showError('lname', true);   ok = false; }
+
+    const email = val('email');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                                                    { showError('email', true);   ok = false; }
+
+    const phone = val('phone');
+    if (!phone || phone.replace(/\D/g,'').length < 10)
+                                                    { showError('phone', true);   ok = false; }
+
+    if (!val('address'))                            { showError('address', true); ok = false; }
+    if (!val('city'))                               { showError('city', true);    ok = false; }
+
+    const pin = val('pin');
+    if (!pin || !/^\d{6}$/.test(pin))              { showError('pin', true);     ok = false; }
+
+    const pass = val('pass');
+    if (!pass || pass.length < 8)                  { showError('pass', true);    ok = false; }
+    if (val('pass2') !== pass)                     { showError('pass2', true);   ok = false; }
+
+    if (!document.getElementById('reg-terms').checked)
+                                                    { showError('terms', true);   ok = false; }
+
+    if (!ok) return;
+
+    // Build profile
+    const fname    = val('fname'), lname = val('lname');
+    const dob      = document.getElementById('reg-dob').value;
+    const state    = document.getElementById('reg-state').value;
+    const category = document.getElementById('reg-category').value;
+
+    document.getElementById('profileAvatar').textContent = fname[0].toUpperCase();
+    document.getElementById('profileName').textContent   = `${fname} ${lname}`;
+    document.getElementById('profileEmail').textContent  = val('email');
+
+    let rows = `
+      <div class="profile-row"><span class="p-label">Phone</span><span class="p-val">${val('phone')}</span></div>
+      <div class="profile-row"><span class="p-label">Gender</span><span class="p-val">${selectedGender}</span></div>
+    `;
+    if (dob) {
+      const d = new Date(dob);
+      rows += `<div class="profile-row"><span class="p-label">Date of Birth</span><span class="p-val">${d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})}</span></div>`;
+    }
+    rows += `<div class="profile-row"><span class="p-label">Address</span><span class="p-val">${val('address')}, ${val('city')}${state ? ', ' + state : ''} – ${val('pin')}</span></div>`;
+    if (category) rows += `<div class="profile-row"><span class="p-label">Favourite</span><span class="p-val">${category}</span></div>`;
+
+    document.getElementById('profileDetails').innerHTML = rows;
+
+    // Pre-fill payment form
+    document.getElementById('pay-fname').value = fname;
+    document.getElementById('pay-lname').value = lname;
+    document.getElementById('pay-email').value = val('email');
+    document.getElementById('pay-phone').value = val('phone');
+    document.getElementById('pay-addr').value  = `${val('address')}, ${val('city')}${state ? ', ' + state : ''} – ${val('pin')}`;
+
+    // Show profile card
+    document.getElementById('regFormBox').style.display = 'none';
+    document.getElementById('profileCard').style.display = 'block';
+  }
+
+  function editProfile() {
+    document.getElementById('regFormBox').style.display = 'block';
+    document.getElementById('profileCard').style.display = 'none';
+  }
+
+  // ── Newsletter ──
+  function nlSubscribe(btn) {
+    btn.textContent = '🎉 Subscribed!';
+    btn.style.background = 'var(--sage)';
+    btn.disabled = true;
+  }
+
+  renderShop();
+</script>
+</body>
+</html>
